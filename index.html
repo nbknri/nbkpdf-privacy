@@ -12,6 +12,24 @@
       --muted: #475569;
       --accent: #1565c0;
       --border: #e2e8f0;
+      --badge-bg: #e3f2fd;
+      --callout-bg: #eff6ff;
+      --callout-border: #bfdbfe;
+      --code-bg: #f1f5f9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #60a5fa;
+        --border: #334155;
+        --badge-bg: #172554;
+        --callout-bg: #172554;
+        --callout-border: #1d4ed8;
+        --code-bg: #0f172a;
+      }
     }
     * { box-sizing: border-box; }
     body {
@@ -29,21 +47,53 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 32px 28px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     }
-    h1 { margin-top: 0; color: var(--accent); font-size: 1.8rem; }
-    h2 { margin-top: 28px; font-size: 1.2rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
     .badge {
       display: inline-block;
-      background: #e3f2fd;
+      background: var(--badge-bg);
       color: var(--accent);
       font-weight: 600;
       font-size: 0.85rem;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
+    h1 {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: 1.8rem;
+    }
+    h2 {
+      margin-top: 28px;
+      margin-bottom: 10px;
+      font-size: 1.18rem;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .callout {
+      background: var(--callout-bg);
+      border: 1px solid var(--callout-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 18px 0;
+      color: var(--text);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--code-bg);
+      color: var(--text);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     footer {
       margin-top: 32px;
       padding-top: 16px;
@@ -55,44 +105,85 @@
 </head>
 <body>
   <main class="container">
-    <span class="badge">100% Offline • No Data Collection</span>
+    <span class="badge">Offline-First • Zero Ads • Privacy-First</span>
     <h1>Privacy Policy for NBK PDF</h1>
-    <p><strong>Effective Date:</strong> December 14, 2026<br />
-       <strong>Developer:</strong> Najeeb Kalarikkal (NBKNRI)<br />
-       <strong>Package Name:</strong> in.nbknri.nbk_pdf</p>
+    <p>
+      <strong>Effective Date:</strong> December 18, 2026<br />
+      <strong>Developer:</strong> Najeeb Kalarikkal (NBKNRI)<br />
+      <strong>Package Name:</strong> <code>in.nbknri.nbk_pdf</code>
+    </p>
 
-    <p>NBK PDF is an offline document scanner, OCR tool, and PDF manager. Your privacy is important to us. This Privacy Policy explains how NBK PDF handles your information.</p>
+    <div class="callout">
+      <strong>Summary:</strong> NBK PDF is an offline-first document scanner, OCR tool, and PDF manager.
+      We do <strong>not</strong> operate developer servers, require an account, show ads, or collect, track, or sell your personal data.
+      All core scanning, editing, PDF tools, and standard OCR run <strong>100% locally on your device</strong>.
+    </div>
 
-    <h2>1. Information We Collect</h2>
-    <p><strong>We do not collect, store, transmit, or share any personal data.</strong></p>
+    <h2>1. On-Device Document Processing &amp; Offline OCR</h2>
     <ul>
       <li>No account creation or sign-in is required.</li>
-      <li>All document scanning, OCR (English &amp; Malayalam), PDF viewing, merging, splitting, compression, and watermarking happen <strong>100% locally on your device</strong>.</li>
-      <li>Your documents and images are never uploaded to our servers or any third-party servers.</li>
+      <li>All document scanning, image cleanup, filters, page organization, annotations, signatures, watermarking, PDF viewing, merging, splitting, compression, password protection, and standard OCR (English, Malayalam &amp; additional languages via on-device ML Kit and offline Tesseract OCR) happen <strong>100% locally on your device</strong>.</li>
+      <li>Optional offline OCR language packs, if downloaded, are stored locally on your device for offline use.</li>
+      <li>Your documents and images are never uploaded to any server owned or operated by the developer.</li>
     </ul>
 
-    <h2>2. Permissions Used</h2>
+    <h2>2. Optional User-Configured AI OCR (Google Gemini API – BYOK)</h2>
+    <p>
+      NBK PDF includes an <strong>optional</strong> AI OCR feature to improve recognition on handwritten or complex documents.
+      It is <strong>disabled by default</strong> and works strictly on a <strong>Bring Your Own Key (BYOK)</strong> basis:
+    </p>
+    <ul>
+      <li><strong>User-Controlled Activation:</strong> AI OCR runs only if you manually enter your own Google Gemini API key in <em>Settings</em> and explicitly choose to run AI OCR on selected pages or documents.</li>
+      <li><strong>Hardware-Backed Key Security:</strong> Your API key is stored exclusively on your device using Android Keystore AES-256-GCM encryption. Android cloud backup is disabled (<code>allowBackup="false"</code>) so keys and local files are not backed up to cloud storage.</li>
+      <li><strong>Direct Encrypted Transmission:</strong> When you run AI OCR, only the selected page image(s) and OCR prompt are sent directly from your device over encrypted HTTPS (<code>usesCleartextTraffic="false"</code>) to Google's official Gemini API (<code>generativelanguage.googleapis.com</code>) using your own key.</li>
+      <li><strong>Ephemeral Processing &amp; Third-Party Terms:</strong> NBK PDF does not intercept, log, or store copies of your images or text on any developer server. Direct requests to Google's Gemini API are subject to Google's <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API Terms of Service</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
+    </ul>
+
+    <h2>3. Permissions Used</h2>
     <ul>
       <li><strong>Camera:</strong> Used only when you choose to scan documents using your device camera.</li>
-      <li><strong>Storage / Document Picker:</strong> Used only to open, save, or export PDF files and images that you explicitly select.</li>
+      <li><strong>Storage / Document Picker:</strong> Used only to open, save, or export PDF files and images that you explicitly select (such as <code>Downloads/NBKPDF</code> or folders selected via Android's Storage Access Framework).</li>
+      <li><strong>Internet:</strong> Used strictly for (a) optional user-configured Gemini AI OCR requests when enabled by you, and (b) in direct GitHub release builds only, optional version update checks against GitHub Releases. Core offline features work without an internet connection.</li>
     </ul>
 
-    <h2>3. Third-Party Services &amp; Analytics</h2>
-    <p>NBK PDF does not include third-party advertising SDKs, behavioral tracking, or analytics services that collect personal information. Optional OCR language packs, if downloaded, are stored locally on your device for offline use.</p>
+    <h2>4. Store Builds vs. Direct Release Builds</h2>
+    <ul>
+      <li><strong>App Store Builds (PhonePe Appstore, Google Play Store, Samsung Galaxy Store):</strong> Do not include any in-app self-updater or APK installation permission; updates are handled exclusively by the app store.</li>
+      <li><strong>Direct GitHub Builds:</strong> May check official GitHub Releases over HTTPS to notify you when a newer version is available. No personal data or tracking identifiers are transmitted.</li>
+    </ul>
 
-    <h2>4. Data Security</h2>
-    <p>Because all files remain exclusively on your device, you have full control over your documents. You can delete app data or uninstall the app at any time to remove locally stored files and preferences.</p>
+    <h2>5. Third-Party Services, Ads &amp; Analytics</h2>
+    <p>
+      NBK PDF contains no advertisements, no third-party ad networks, no behavioral tracking, and no third-party analytics SDKs that collect personal information.
+    </p>
 
-    <h2>5. Children's Privacy</h2>
-    <p>NBK PDF does not knowingly collect any personal information from anyone, including children under the age of 13.</p>
+    <h2 id="data-deletion">6. Data Security &amp; Deletion</h2>
+    <p>
+      Because NBK PDF has no user accounts or developer servers, all saved documents, temporary edit caches, signatures, and encrypted keys stay under your full control on your device:
+    </p>
+    <ul>
+      <li>Delete any exported PDF directly from the app or your file manager.</li>
+      <li>Clear temporary caches or delete your saved Gemini API key anytime inside <em>Settings</em>.</li>
+      <li>Clear app data or uninstall NBK PDF at any time to permanently remove all locally stored settings, caches, signatures, and keys.</li>
+    </ul>
 
-    <h2>6. Changes to This Privacy Policy</h2>
-    <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date.</p>
+    <h2>7. Children's Privacy</h2>
+    <p>
+      NBK PDF does not knowingly collect any personal information from anyone, including children under the age of 13.
+    </p>
 
-    <h2>7. Contact Us</h2>
-    <p>If you have any questions about this Privacy Policy, please contact us at:<br />
-       Email: <a href="mailto:nbknri@gmail.com">nbknri@gmail.com</a><br />
-       Website: <a href="https://nbknri.in">https://nbknri.in</a></p>
+    <h2>8. Changes to This Privacy Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date.
+    </p>
+
+    <h2>9. Contact Us</h2>
+    <p>
+      If you have any questions about this Privacy Policy, please contact us at:<br />
+      <strong>Email:</strong> <a href="mailto:nbknri@gmail.com">nbknri@gmail.com</a><br />
+      <strong>Website:</strong> <a href="https://nbknri.in" target="_blank" rel="noopener noreferrer">https://nbknri.in</a><br />
+      <strong>Telegram:</strong> <a href="https://t.me/nbknri" target="_blank" rel="noopener noreferrer">@nbknri</a>
+    </p>
 
     <footer>&copy; 2026 NBK PDF. All rights reserved.</footer>
   </main>
